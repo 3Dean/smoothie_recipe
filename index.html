@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smoothie Recipe Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Smoothie system</p>
+      <h1>Smoothie Recipe Tracker</h1>
+      <p class="sub">Check ingredients, rotate flavors, track what is running low, and export a reminder-friendly shopping list.</p>
+      <section class="macro-estimate" aria-label="Macro estimate">
+        <h2>📊 Macro Estimate</h2>
+        <p><strong>Calories:</strong> ~400-500</p>
+        <p><strong>Protein:</strong> ~35-45g</p>
+        <p><strong>Fat:</strong> ~20-25g</p>
+        <p><strong>Carbs:</strong> ~25-35g</p>
+      </section>
+    </div>
+    <div class="hero-actions">
+      <a href="research.html" class="ghost" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 14px;">Research notes</a>
+      <button id="saveBtn" class="primary">Save</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Base recipe</h2>
+      <p class="muted">Based on your PDF recipe. Check what you used today and mark pantry status for each ingredient.</p>
+      <div id="ingredientList" class="ingredient-list"></div>
+      <div class="inline-actions">
+        <button id="checkAllBtn" class="ghost small">Check all used today</button>
+        <button id="clearChecksBtn" class="ghost small">Clear today’s checks</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Flavor rotation</h2>
+      <p class="muted">Pick a berry rotation and optional flavor mood. This keeps the smoothie fresh without breaking the core nutrition profile.</p>
+      <label class="field">
+        <span>Berry choice</span>
+        <select id="berryChoice"></select>
+      </label>
+      <label class="field">
+        <span>Flavor mood</span>
+        <select id="flavorMood"></select>
+      </label>
+      <div id="flavorNotes" class="note-box"></div>
+
+      <h3>Quick ideas</h3>
+      <ul class="ideas">
+        <li><strong>Recovery day:</strong> blueberry + cocoa + cinnamon</li>
+        <li><strong>Bright day:</strong> strawberry + ginger</li>
+        <li><strong>Deep antioxidant:</strong> blackberry + cocoa</li>
+        <li><strong>Balanced classic:</strong> raspberry + turmeric + ginger</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Low ingredient list</h2>
+      <p class="muted">Anything marked <strong>Low</strong> or <strong>Out</strong> appears here.</p>
+      <div id="lowList" class="shopping-list empty">Nothing low right now.</div>
+      <div class="field-row">
+        <label class="field grow">
+          <span>Reminder date</span>
+          <input id="reminderDate" type="date" />
+        </label>
+        <label class="field grow">
+          <span>Reminder time</span>
+          <input id="reminderTime" type="time" value="09:00" />
+        </label>
+      </div>
+      <div class="inline-actions wrap">
+        <button id="copyListBtn" class="ghost">Copy shopping list</button>
+        <button id="downloadIcsBtn" class="primary">Download calendar reminder</button>
+      </div>
+      <p class="tiny">Tip: on iPhone, opening the downloaded .ics file lets you add it to Calendar. For true Reminders app creation or push alerts, a native app or a Home Screen web app with a push service is needed.</p>
+    </section>
+
+    <section class="card full">
+      <h2>How to use on iPhone</h2>
+      <ol class="steps">
+        <li>Open this site in Safari.</li>
+        <li>Tap Share → <strong>Add to Home Screen</strong> to make it feel like an app.</li>
+        <li>Use the low-status dropdowns as you notice supplies running down.</li>
+        <li>Tap <strong>Download calendar reminder</strong> when you want a grocery reminder.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
